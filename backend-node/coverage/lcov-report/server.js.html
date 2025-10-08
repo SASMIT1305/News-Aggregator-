@@ -30,9 +30,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">55.17% </span>
+                <span class="strong">51.72% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>32/58</span>
+                <span class='fraction'>30/58</span>
             </div>
         
             
@@ -332,8 +332,8 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">10x</span>
-<span class="cline-any cline-yes">10x</span>
+<span class="cline-any cline-yes">11x</span>
+<span class="cline-any cline-yes">11x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -343,17 +343,17 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">1x</span>
-<span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -384,13 +384,13 @@
 <span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">3x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -398,8 +398,8 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">3x</span>
-<span class="cline-any cline-yes">3x</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -565,9 +565,9 @@ app.get('/api/news', async (req, res) =&gt; {
     
     // Check cache first
     const cachedData = cache.get(cacheKey);
-    <span class="missing-if-branch" title="if path not taken" >I</span>if (cachedData) {
-<span class="cstat-no" title="statement not covered" >      console.log('Serving from cache');</span>
-<span class="cstat-no" title="statement not covered" >      return res.json({ ...cachedData, fromCache: true });</span>
+    if (cachedData) {
+      console.log('Serving from cache');
+      return res.json({ ...cachedData, fromCache: true });
     }
 &nbsp;
     // Determine which NewsAPI endpoint to use
@@ -598,13 +598,13 @@ app.get('/api/news', async (req, res) =&gt; {
     const response = await axios.get(endpoint, { params });
 &nbsp;
     // Cache the response
-<span class="cstat-no" title="statement not covered" >    cache.set(cacheKey, response.data);</span>
+    cache.set(cacheKey, response.data);
 &nbsp;
-<span class="cstat-no" title="statement not covered" >    res.json({ ...response.data, fromCache: false });</span>
+    res.json({ ...response.data, fromCache: false });
   } catch (error) {
-    console.error('Error fetching news:', error.response?.data || <span class="branch-1 cbranch-no" title="branch not covered" >error.message)</span>;
+<span class="cstat-no" title="statement not covered" >    console.error('Error fetching news:', error.response?.data || error.message);</span>
     
-    <span class="missing-if-branch" title="if path not taken" >I</span>if (error.response?.status === 429) {
+<span class="cstat-no" title="statement not covered" >    if (error.response?.status === 429) {</span>
 <span class="cstat-no" title="statement not covered" >      return res.status(429).json({</span>
         error: 'Rate limit exceeded',
         message: 'Too many requests to the news API. Please try again later.',
@@ -612,8 +612,8 @@ app.get('/api/news', async (req, res) =&gt; {
       });
     }
 &nbsp;
-    <span class="missing-if-branch" title="else path not taken" >E</span>if (error.response?.status === 401) {
-      return res.status(401).json({
+<span class="cstat-no" title="statement not covered" >    if (error.response?.status === 401) {</span>
+<span class="cstat-no" title="statement not covered" >      return res.status(401).json({</span>
         error: 'Invalid API key',
         message: 'The NEWS_API_KEY is invalid or missing.'
       });
@@ -712,7 +712,7 @@ module.exports = { app, db, server };
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2025-10-08T14:33:35.996Z
+                at 2025-10-08T14:34:05.182Z
             </div>
         <script src="prettify.js"></script>
         <script>
