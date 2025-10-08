@@ -192,20 +192,23 @@ app.delete('/api/bookmarks/:id', (req, res) => {
   });
 });
 
-// Start server
-const server = app.listen(PORT, '0.0.0.0', () => {
-  console.log(`News Aggregator Backend running on port ${PORT}`);
-  console.log(`Environment: ${process.env.NODE_ENV}`);
-  console.log(`Cache TTL: ${CACHE_TTL} seconds`);
-});
-
-// Graceful shutdown
-process.on('SIGTERM', () => {
-  console.log('SIGTERM received, closing server...');
-  server.close(() => {
-    db.close();
-    console.log('Server closed');
+// Start server (only if not in test mode)
+let server;
+if (process.env.NODE_ENV !== 'test') {
+  server = app.listen(PORT, '0.0.0.0', () => {
+    console.log(`News Aggregator Backend running on port ${PORT}`);
+    console.log(`Environment: ${process.env.NODE_ENV}`);
+    console.log(`Cache TTL: ${CACHE_TTL} seconds`);
   });
-});
 
-module.exports = { app, db };
+  // Graceful shutdown
+  process.on('SIGTERM', () => {
+    console.log('SIGTERM received, closing server...');
+    server.close(() => {
+      db.close();
+      console.log('Server closed');
+    });
+  });
+}
+
+module.exports = { app, db, server };
